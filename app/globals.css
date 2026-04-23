@@ -1,26 +1,109 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ── 设计 token (白/灰/黑 单色) ── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* 背景 */
+  --color-app-bg:      #f4f4f4;
+  --color-white:       #ffffff;
+  --color-section-bg:  #f4f4f4;
+
+  /* 深色卡片 (gradient: #242424 → #0f0f0f) */
+  --color-card-top:    #242424;
+  --color-card-bottom: #0f0f0f;
+
+  /* 文本 */
+  --color-text-primary:   #242424;
+  --color-text-body:      #202020;
+  --color-text-white:     #ffffff;
+  --color-text-secondary: #d9d9d9;
+  --color-text-muted:     #adadad;
+  --color-text-sub:       #999999;
+  --color-text-dim:       #5f5f5f;
+  --color-text-black:     #000000;
+
+  /* 品牌 (单色) */
+  --color-brand:         #202020;
+  --color-brand-grad-top: #1a1a1a;
+
+  /* 按钮 */
+  --color-btn-primary: #101010;
+
+  /* 边框 */
+  --color-border:      #ececec;
+  --color-border-card: #d9d9d9;
+
+  /* 图标容器 */
+  --color-icon-bg:     #242424;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f4f4f4;
+  color: #242424;
+  overscroll-behavior: none;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* 浅色页面背景渐变 */
+.page-bg {
+  background: linear-gradient(180deg, #f6f6f6 0%, #e8e8e8 100%);
 }
+
+/* 深色卡片渐变 */
+.dark-card {
+  background: linear-gradient(to bottom, #242424, #0f0f0f);
+}
+
+/* 品牌卡片 (单色) */
+.brand-card {
+  background: linear-gradient(to bottom, #1a1a1a, #000000);
+}
+
+/* CTA 按钮 */
+.btn-primary {
+  background: #101010;
+  border-radius: 100px;
+  color: #ffffff;
+  font-family: 'Pretendard', sans-serif;
+}
+
+/* 周期选择器 */
+.period-selector {
+  background: #ffffff;
+  border: 1px solid #ececec;
+  border-radius: 100px;
+}
+.period-active {
+  background: #0f0f0f;
+  border-radius: 100px;
+  color: #ffffff;
+}
+
+/* 卡片按压 */
+.card-press { transition: transform 0.12s ease, opacity 0.12s ease; }
+.card-press:active { transform: scale(0.97); opacity: 0.88; }
+
+/* 任务徽章 (单色) */
+.badge-xo    { background: #d0d0d0; color: #404040; }
+.badge-1on1  { background: #c0c0c0; color: #404040; }
+.badge-group { background: #b0b0b0; color: #404040; }
+.badge-help  { background: #909090; color: #ffffff; }
+.badge-bonus { background: #707070; color: #ffffff; }
+
+/* 动画 */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.animate-fade-up  { animation: fadeUp 0.25s ease forwards; }
+.animate-pulse-dot { animation: pulseDot 1.5s ease-in-out infinite; }
