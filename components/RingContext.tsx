@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
 type RingCtx = {
   connected: boolean;
@@ -11,32 +11,21 @@ type RingCtx = {
 
 const RingContext = createContext<RingCtx | null>(null);
 
-const STORAGE_KEY = "xo-ring-connected";
-
+/**
+ * 链接状态 Provider — 内存保存 (每次进入/刷新都从未连接状态开始).
+ * 这是 demo 的默认体验: 每次加载都从链接画面开始.
+ */
 export function RingProvider({ children }: { children: React.ReactNode }) {
   const [connected, setConnected] = useState(false);
-  const [ready, setReady] = useState(false);
-
-  // hydrate from localStorage
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored === "true") setConnected(true);
-    } catch {}
-    setReady(true);
-  }, []);
-
-  const connect = () => {
-    setConnected(true);
-    try { localStorage.setItem(STORAGE_KEY, "true"); } catch {}
-  };
-  const disconnect = () => {
-    setConnected(false);
-    try { localStorage.setItem(STORAGE_KEY, "false"); } catch {}
-  };
 
   return (
-    <RingContext.Provider value={{ connected, connect, disconnect, ready }}>
+    <RingContext.Provider
+      value={{
+        connected,
+        connect: () => setConnected(true),
+        disconnect: () => setConnected(false),
+        ready: true,
+      }}>
       {children}
     </RingContext.Provider>
   );
